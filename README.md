@@ -233,25 +233,29 @@ during data processing and analysis operations.
 ## Key Functions
 
 ### Data Processing (`utils.py`)
-- `process_excel_data()`: File processing and column mapping
-- `standardize_market_category()`: Market name standardization
-- `calculate_weighted_price()`: Weighted average price calculations
+- `process_excel_data()`: Handles the entire data loading and cleaning pipeline. It reads uploaded Excel or CSV files, intelligently maps column names to a standard format using fuzzy matching, and converts data to the appropriate types.
+- `standardize_market_category()`: Standardizes market category names to a consistent format (`{region} CTC {type}`) to ensure uniformity in data processing and analysis.
+- `calculate_weighted_price()`: Calculates the weighted average price of tea, taking into account the quantity sold. This provides a more accurate representation of the market price than a simple average.
 
 ### Analysis Functions
-- `analyze_levels()`: Market position analysis
-- `analyze_trends()`: Trend analysis and patterns
-- `analyze_comparatives()`: Cross-market comparisons
-- `calculate_correlations()`: Correlation matrix generation
+- `analyze_levels()`: Analyzes the current market position and absolute values, providing insights into price and volume levels compared to historical data.
+- `analyze_trends()`: Analyzes time-series patterns and changes in the market, identifying trends in price, volume, and efficiency.
+- `analyze_comparatives()`: Performs cross-market comparisons and benchmarking, allowing users to compare the performance of different tea markets.
+- `calculate_correlations()`: Calculates the correlation matrix between different market metrics, revealing relationships between price, volume, and efficiency.
 
 ### AI Functions
-- `generate_ai_narrative()`: AI-powered market insights
-- `generate_price_analysis()`: Price analysis with AI
-- `generate_market_insights()`: Strategic market intelligence
+- `generate_ai_narrative()`: Uses OpenAI's GPT model to generate a high-level narrative analysis of the market, providing a concise summary of the current situation.
+- `generate_price_analysis()`: Generates a detailed analysis of price trends, including insights into seasonality, volatility, and potential future movements.
+- `generate_market_insights()`: Provides strategic market intelligence and competitive analysis, offering recommendations based on the data.
+
+## Code Style and Conventions
+
+This project follows the **Google Python Style Guide**. All code should be formatted with a linter (like `pylint` or `flake8`) to ensure consistency. Docstrings should follow the Google format, clearly explaining the purpose of each function, its arguments, and what it returns.
 
 ## Configuration
 
 ### Environment Variables
-- `OPENAI_API_KEY`: Required for AI-powered features
+- `OPENAI_API_KEY`: Required for AI-powered features.
 
 ### Streamlit Configuration
 The app includes custom styling and mobile optimization. Configuration can be found in `styles.py`.

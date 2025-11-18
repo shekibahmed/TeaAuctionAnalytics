@@ -8,7 +8,15 @@ import logging
 
 def get_closest_match(column: str,
                       possible_matches: List[str]) -> Tuple[str, float]:
-    """Find the closest matching column name based on string similarity"""
+    """Find the closest matching column name based on string similarity.
+
+    Args:
+        column: The column name to match.
+        possible_matches: A list of possible column names to match against.
+
+    Returns:
+        A tuple containing the best match and its similarity score.
+    """
     from difflib import SequenceMatcher
 
     # Convert to lowercase for comparison
@@ -20,7 +28,14 @@ def get_closest_match(column: str,
 
 
 def standardize_market_category(category: str) -> str:
-    """Standardize market category name to the format: {region} CTC {type}"""
+    """Standardize market category name to the format: {region} CTC {type}.
+
+    Args:
+        category: The market category name to standardize.
+
+    Returns:
+        The standardized market category name.
+    """
     # Remove extra spaces and standardize case
     category = ' '.join(category.strip().split())
 
@@ -49,7 +64,18 @@ def standardize_market_category(category: str) -> str:
 
 
 def process_excel_data(file):
-    """Process uploaded Excel file and return formatted DataFrame"""
+    """Process uploaded Excel file and return formatted DataFrame.
+
+    Args:
+        file: The uploaded file object.
+
+    Returns:
+        A pandas DataFrame with standardized column names and data types.
+
+    Raises:
+        ValueError: If the file format is unsupported, no data is found, or
+            required columns are missing.
+    """
     # Column name variations mapping
     column_variations = {
         'Centre': [
@@ -166,7 +192,15 @@ def process_excel_data(file):
 
 
 def analyze_levels(df: pd.DataFrame, centre: str) -> List[str]:
-    """Analyze current market position and absolute values"""
+    """Analyze current market position and absolute values.
+
+    Args:
+        df: The input DataFrame containing tea auction data.
+        centre: The name of the tea auction centre to analyze.
+
+    Returns:
+        A list of strings containing insights about the market position.
+    """
     insights = []
     centre_df = df[df['Centre'] == centre].copy()
 
@@ -210,7 +244,15 @@ def analyze_levels(df: pd.DataFrame, centre: str) -> List[str]:
 
 
 def analyze_trends(df: pd.DataFrame, centre: str) -> List[str]:
-    """Analyze time-series patterns and changes"""
+    """Analyze time-series patterns and changes.
+
+    Args:
+        df: The input DataFrame containing tea auction data.
+        centre: The name of the tea auction centre to analyze.
+
+    Returns:
+        A list of strings containing insights about market trends.
+    """
     insights = []
     centre_df = df[df['Centre'] == centre].sort_values('Sale No').copy()
 
@@ -262,7 +304,15 @@ def analyze_trends(df: pd.DataFrame, centre: str) -> List[str]:
 
 
 def analyze_comparatives(df: pd.DataFrame, centre: str) -> List[str]:
-    """Analyze cross-market comparisons and benchmarking with optimized data handling for large datasets"""
+    """Analyze cross-market comparisons and benchmarking.
+
+    Args:
+        df: The input DataFrame containing tea auction data.
+        centre: The name of the tea auction centre to analyze.
+
+    Returns:
+        A list of strings containing insights about market comparisons.
+    """
     insights = []
     
     try:
@@ -341,7 +391,14 @@ def analyze_comparatives(df: pd.DataFrame, centre: str) -> List[str]:
         return [f"Error in comparative analysis: {str(e)}"]
 
 def calculate_weighted_price(data: pd.DataFrame) -> float:
-    """Calculate weighted average price for a given dataset using batch processing"""
+    """Calculate weighted average price for a given dataset.
+
+    Args:
+        data: A pandas DataFrame containing price and quantity data.
+
+    Returns:
+        The weighted average price.
+    """
     batch_size = 1000  # Define batch size for processing
     if len(data) == 0:
         return 0
@@ -388,7 +445,15 @@ def calculate_weighted_price(data: pd.DataFrame) -> float:
 
 
 def generate_ai_narrative(df: pd.DataFrame, centre: str) -> str:
-    """Generate AI-powered narrative market analysis"""
+    """Generate AI-powered narrative market analysis.
+
+    Args:
+        df: The input DataFrame containing tea auction data.
+        centre: The name of the tea auction centre to analyze.
+
+    Returns:
+        A string containing the AI-generated market narrative.
+    """
     try:
         if 'OPENAI_API_KEY' not in os.environ:
             return "AI narrative generation unavailable: OpenAI API key not found in environment variables."
@@ -446,7 +511,15 @@ Market Data:
 
 
 def generate_price_analysis(df: pd.DataFrame, centre: str) -> str:
-    """Generate detailed price analysis including trends, seasonality, and forecasts"""
+    """Generate detailed price analysis including trends, seasonality, and forecasts.
+
+    Args:
+        df: The input DataFrame containing tea auction data.
+        centre: The name of the tea auction centre to analyze.
+
+    Returns:
+        A string containing the AI-generated price analysis.
+    """
     try:
         if 'OPENAI_API_KEY' not in os.environ:
             return "Price analysis unavailable: OpenAI API key not found in environment variables."
@@ -516,7 +589,15 @@ Market Data:
 
 
 def generate_market_insights(df: pd.DataFrame, centre: str) -> str:
-    """Generate market position and competitive analysis insights"""
+    """Generate market position and competitive analysis insights.
+
+    Args:
+        df: The input DataFrame containing tea auction data.
+        centre: The name of the tea auction centre to analyze.
+
+    Returns:
+        A string containing the AI-generated market insights.
+    """
     try:
         if 'OPENAI_API_KEY' not in os.environ:
             return "Market insights unavailable: OpenAI API key not found in environment variables."
@@ -573,7 +654,15 @@ Market Data:
 
 
 def generate_pdf_report(df: pd.DataFrame, centre: str) -> bytes:
-    """Generate a PDF report with statistical analysis for the selected market"""
+    """Generate a PDF report with statistical analysis for the selected market.
+
+    Args:
+        df: The input DataFrame containing tea auction data.
+        centre: The name of the tea auction centre to analyze.
+
+    Returns:
+        A byte string containing the PDF report.
+    """
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import letter
     from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
@@ -624,7 +713,15 @@ def generate_pdf_report(df: pd.DataFrame, centre: str) -> bytes:
 
 
 def calculate_correlations(df: pd.DataFrame, centre: str) -> pd.DataFrame:
-    """Calculate correlations between different metrics for a given centre"""
+    """Calculate correlations between different metrics for a given centre.
+
+    Args:
+        df: The input DataFrame containing tea auction data.
+        centre: The name of the tea auction centre to analyze.
+
+    Returns:
+        A pandas DataFrame containing the correlation matrix.
+    """
     centre_df = df[df['Centre'] == centre].copy()
 
     # Calculate additional metrics
@@ -648,7 +745,15 @@ def calculate_correlations(df: pd.DataFrame, centre: str) -> pd.DataFrame:
 
 
 def analyze_key_correlations(df: pd.DataFrame, centre: str) -> List[str]:
-    """Analyze and explain key correlations between metrics"""
+    """Analyze and explain key correlations between metrics.
+
+    Args:
+        df: The input DataFrame containing tea auction data.
+        centre: The name of the tea auction centre to analyze.
+
+    Returns:
+        A list of strings containing insights about key correlations.
+    """
     correlation_matrix = calculate_correlations(df, centre)
     insights = []
 

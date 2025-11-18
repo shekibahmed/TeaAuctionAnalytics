@@ -1,3 +1,11 @@
+"""The main Streamlit application for the CTC Tea Sales Analytics Dashboard.
+
+This module provides a comprehensive analytics dashboard for analyzing CTC (Crush,
+Tear, Curl) tea sales data across North and South India markets. It features
+AI-powered market insights, statistical analysis, and interactive visualizations
+for tea auction data. The application allows users to upload their own data or
+use a sample dataset to explore the dashboard's features.
+"""
 import logging
 
 logging.basicConfig(

@@ -1,5 +1,8 @@
-"""
-Tea-themed loading animations and progress indicators for the CTC Tea Sales Analytics Dashboard
+"""Tea-themed loading animations and progress indicators.
+
+This module provides a collection of tea-themed loading animations and progress
+indicators for the CTC Tea Sales Analytics Dashboard. It includes classes for
+managing animations, tracking progress, and displaying themed messages and icons.
 """
 
 import streamlit as st
@@ -8,7 +11,7 @@ import random
 from typing import List, Optional
 
 class TeaLoadingAnimations:
-    """Tea-themed loading animations and progress indicators"""
+    """A collection of tea-themed loading animations and progress indicators."""
     
     # Tea-themed messages for different loading stages
     TEA_MESSAGES = {
@@ -56,18 +59,34 @@ class TeaLoadingAnimations:
     
     @staticmethod
     def get_random_message(category: str) -> str:
-        """Get a random tea-themed message for the given category"""
+        """Get a random tea-themed message for the given category.
+
+        Args:
+            category: The category of the message to retrieve.
+
+        Returns:
+            A random message from the specified category.
+        """
         messages = TeaLoadingAnimations.TEA_MESSAGES.get(category, ['Processing...'])
         return random.choice(messages)
     
     @staticmethod
     def get_random_icon() -> str:
-        """Get a random tea-themed icon"""
+        """Get a random tea-themed icon.
+
+        Returns:
+            A random tea-themed icon.
+        """
         return random.choice(TeaLoadingAnimations.TEA_ICONS)
     
     @staticmethod
     def spinning_teapot_animation(duration: float = 2.0, message: str = "Brewing...") -> None:
-        """Display a spinning teapot animation"""
+        """Display a spinning teapot animation.
+
+        Args:
+            duration: The duration of the animation in seconds.
+            message: The message to display below the animation.
+        """
         teapot_frames = ['🫖', '🫖', '☕', '☕', '💨', '💨']
         placeholder = st.empty()
         
@@ -85,7 +104,12 @@ class TeaLoadingAnimations:
     
     @staticmethod
     def tea_leaf_progress_bar(progress: float, message: str = "Processing...") -> None:
-        """Display a tea leaf themed progress bar"""
+        """Display a tea leaf themed progress bar.
+
+        Args:
+            progress: The progress to display, from 0.0 to 1.0.
+            message: The message to display above the progress bar.
+        """
         # Create progress bar with tea leaf filling
         filled_leaves = int(progress * 20)  # 20 leaves for full progress
         empty_spaces = 20 - filled_leaves
@@ -103,7 +127,12 @@ class TeaLoadingAnimations:
     
     @staticmethod
     def steaming_cup_animation(steps: List[str], current_step: int = 0) -> None:
-        """Display steaming cup animation with step progress"""
+        """Display steaming cup animation with step progress.
+
+        Args:
+            steps: A list of strings representing the steps in the process.
+            current_step: The index of the current step.
+        """
         # Different steam patterns for animation
         steam_patterns = ['💨', '💨💨', '💨💨💨', '💨💨', '💨']
         steam = steam_patterns[current_step % len(steam_patterns)]
@@ -128,7 +157,11 @@ class TeaLoadingAnimations:
     
     @staticmethod
     def tea_garden_loader(message: str = "Growing insights from your data...") -> None:
-        """Display a tea garden growing animation"""
+        """Display a tea garden growing animation.
+
+        Args:
+            message: The message to display below the animation.
+        """
         growth_stages = ['🌱', '🌿', '🍃', '🌳', '🍃✨']
         
         placeholder = st.empty()
@@ -146,7 +179,11 @@ class TeaLoadingAnimations:
     
     @staticmethod
     def brewing_process_animation(stages: List[str]) -> None:
-        """Display a complete tea brewing process animation"""
+        """Display a complete tea brewing process animation.
+
+        Args:
+            stages: A list of strings representing the stages of the brewing process.
+        """
         brewing_icons = ['🫖', '💨', '☕', '🍃', '✨']
         
         placeholder = st.empty()
@@ -173,7 +210,12 @@ class TeaLoadingAnimations:
         placeholder.empty()
 
 def show_loading_animation(animation_type: str, **kwargs) -> None:
-    """Show a specific loading animation"""
+    """Show a specific loading animation.
+
+    Args:
+        animation_type: The type of animation to show.
+        **kwargs: Additional arguments to pass to the animation function.
+    """
     animations = TeaLoadingAnimations()
     
     if animation_type == "spinning_teapot":
@@ -186,9 +228,23 @@ def show_loading_animation(animation_type: str, **kwargs) -> None:
         animations.steaming_cup_animation(**kwargs)
 
 class ProgressTracker:
-    """Context manager for tracking progress with tea-themed animations"""
+    """A context manager for tracking progress with tea-themed animations.
+
+    Attributes:
+        total_steps: The total number of steps in the process.
+        current_step: The current step number.
+        category: The category of messages to display.
+        placeholder: A Streamlit placeholder for the animation.
+        start_time: The time when the progress tracker was started.
+    """
     
     def __init__(self, total_steps: int, category: str = 'processing'):
+        """Initializes the ProgressTracker.
+
+        Args:
+            total_steps: The total number of steps in the process.
+            category: The category of messages to display.
+        """
         self.total_steps = total_steps
         self.current_step = 0
         self.category = category
@@ -196,15 +252,23 @@ class ProgressTracker:
         self.start_time = time.time()
     
     def __enter__(self):
+        """Initializes the context manager."""
         self.placeholder = st.empty()
         return self
     
     def __exit__(self, exc_type, exc_val, exc_tb):
+        """Cleans up the context manager."""
         if self.placeholder:
             self.placeholder.empty()
     
     def update(self, step_name: str = None, increment: bool = True):
-        """Update progress with current step"""
+        """Update the progress with the current step.
+
+        Args:
+            step_name: The name of the current step. If None, a random
+                message from the category will be used.
+            increment: Whether to increment the step counter.
+        """
         if increment:
             self.current_step += 1
         
@@ -235,16 +299,25 @@ class ProgressTracker:
             """, unsafe_allow_html=True)
 
 def simulate_processing_delay(min_delay: float = 0.5, max_delay: float = 1.5) -> None:
-    """Simulate realistic processing delay for better UX"""
+    """Simulate a realistic processing delay for a better user experience.
+
+    Args:
+        min_delay: The minimum delay in seconds.
+        max_delay: The maximum delay in seconds.
+    """
     delay = random.uniform(min_delay, max_delay)
     time.sleep(delay)
 
 class TeaStationAnimator:
-    """Advanced tea station animations for enhanced user experience"""
+    """A collection of advanced tea station animations for an enhanced user experience."""
     
     @staticmethod
     def data_visualization_brewery(chart_type: str = "Chart") -> None:
-        """Show tea brewing animation while charts are being prepared"""
+        """Show a tea brewing animation while charts are being prepared.
+
+        Args:
+            chart_type: The type of chart being generated.
+        """
         brewing_steps = [
             f"🫖 Selecting tea leaves for {chart_type} visualization...",
             f"🔥 Heating data processing engines...",
@@ -287,7 +360,7 @@ class TeaStationAnimator:
     
     @staticmethod
     def correlation_tea_blender() -> None:
-        """Show tea blending animation for correlation analysis"""
+        """Show a tea blending animation for correlation analysis."""
         blending_stages = [
             "🍃 Gathering different tea varieties...",
             "⚖️ Weighing correlation strengths...",
@@ -316,7 +389,11 @@ class TeaStationAnimator:
     
     @staticmethod
     def market_intelligence_processor(analysis_type: str = "Analysis") -> None:
-        """Show sophisticated tea tasting animation for AI analysis"""
+        """Show a sophisticated tea tasting animation for AI analysis.
+
+        Args:
+            analysis_type: The type of analysis being performed.
+        """
         tasting_notes = [
             f"👨‍🍳 Tea master examining {analysis_type} data...",
             f"🍃 Identifying unique data flavor profiles...",
@@ -350,7 +427,12 @@ class TeaStationAnimator:
         placeholder.empty()
 
 def show_advanced_loading_animation(animation_type: str, **kwargs) -> None:
-    """Show advanced loading animations for specific dashboard sections"""
+    """Show advanced loading animations for specific dashboard sections.
+
+    Args:
+        animation_type: The type of animation to show.
+        **kwargs: Additional arguments to pass to the animation function.
+    """
     animator = TeaStationAnimator()
     
     if animation_type == "chart_brewing":
@@ -364,15 +446,26 @@ def show_advanced_loading_animation(animation_type: str, **kwargs) -> None:
 
 # Enhanced animation context manager with more sophisticated features
 class EnhancedProgressTracker(ProgressTracker):
-    """Enhanced progress tracker with tea ceremony themes"""
+    """An enhanced progress tracker with tea ceremony themes."""
     
     def __init__(self, total_steps: int, category: str = 'processing', ceremony_style: str = 'modern'):
+        """Initializes the EnhancedProgressTracker.
+
+        Args:
+            total_steps: The total number of steps in the process.
+            category: The category of messages to display.
+            ceremony_style: The visual style of the progress tracker.
+        """
         super().__init__(total_steps, category)
         self.ceremony_style = ceremony_style
         self.tea_ceremony_steps = self._get_ceremony_steps()
     
     def _get_ceremony_steps(self):
-        """Get tea ceremony specific step descriptions"""
+        """Get tea ceremony specific step descriptions.
+
+        Returns:
+            A list of strings representing the steps in the tea ceremony.
+        """
         ceremonies = {
             'traditional': [
                 "Preparing traditional tea ceremony space...",
@@ -399,7 +492,14 @@ class EnhancedProgressTracker(ProgressTracker):
         return ceremonies.get(self.ceremony_style, ceremonies['modern'])
     
     def update(self, step_name: str = None, increment: bool = True, ceremony_step: bool = False):
-        """Enhanced update with ceremony step option"""
+        """Enhanced update with a ceremony step option.
+
+        Args:
+            step_name: The name of the current step. If None, a random
+                message from the category will be used.
+            increment: Whether to increment the step counter.
+            ceremony_step: Whether to use a step from the tea ceremony.
+        """
         if increment:
             self.current_step += 1
         

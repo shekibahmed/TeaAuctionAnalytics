@@ -1,7 +1,15 @@
 import streamlit as st
 
 def apply_custom_styles():
-    """Apply custom styling to the Streamlit app"""
+    """Apply custom styling to the Streamlit app.
+
+    This function injects custom CSS and JavaScript into the Streamlit app to
+    enhance its appearance and behavior. The CSS styles various components,
+    including the main container, titles, metrics, dataframes, and tabs, to
+    create a more polished and responsive user interface. The JavaScript
+    suppresses known harmless console errors to provide a cleaner debugging
+    experience.
+    """
     
     st.markdown("""
         <style>
