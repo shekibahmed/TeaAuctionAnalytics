@@ -1,9 +1,16 @@
 
 # CTC Tea Sales Analytics Dashboard
 
-A comprehensive Streamlit-powered analytics dashboard for analyzing CTC (Crush, Tear, Curl) tea sales data  
-across North and South India markets. This application provides AI-powered market insights, statistical  
-analysis, and interactive visualizations for tea auction data.
+**Upload a CTC tea auction sale summary and get price, volume and positional analysis, with
+optional AI-written market commentary.** CTC (Crush, Tear, Curl) auction data from North and
+South Indian centres; works on the bundled sample file with no setup.
+
+```bash
+uv sync && uv run streamlit run main.py     # or: pip install -e . && streamlit run main.py
+```
+
+The bundled `assets/default_data.csv` loads by default. AI commentary needs `OPENAI_API_KEY`;
+every chart and statistic works without it.
 
 ## Screenshots
 
@@ -106,9 +113,6 @@ pip install -e ".[dev]"
 streamlit run main.py --server.port=5000 --server.address=0.0.0.0
 ```
 
-**On Replit**:
-Click the "Run" button or use the configured workflow.
-
 ### Data Format
 
 The application expects Excel or CSV files with the following columns (accepts variations):
@@ -179,7 +183,6 @@ Example: "North India CTC Leaf", "South India CTC Dust"
 ├── assets/              # Sample data and resources
 │   └── default_data.csv # Sample tea market dataset
 ├── pyproject.toml       # Project dependencies
-├── .replit              # Replit configuration
 └── README.md            # This file
 ```
 
@@ -270,11 +273,10 @@ The app includes custom styling and mobile optimization. Configuration can be fo
 
 ## Deployment
 
-### Replit Deployment
-This application is optimized for Replit deployment:
-- Click the "Deploy" button in Replit
-- The app will be available on your Replit domain
-- Supports both development and production modes
+### Streamlit Community Cloud
+Fork the repo, then create an app at [share.streamlit.io](https://share.streamlit.io) with
+`main.py` as the entry point. Add `OPENAI_API_KEY` under the app's secrets if you want the AI
+commentary.
 
 ### Manual Deployment
 For other platforms, ensure:
@@ -297,6 +299,16 @@ Run with debug logging:
 ```bash
 streamlit run main.py --logger.level=debug
 ```
+
+## Who builds this
+
+Built by [Kaamchor](https://bekaamchor.com/?utm_source=github&utm_medium=readme&utm_campaign=tea-auction-analytics),
+a small team that connects the tools a business already uses to AI, with a person keeping the
+final say. If this looks like a problem you have,
+[book a free 30-minute call](https://bekaamchor.com/contact?utm_source=github&utm_medium=readme&utm_campaign=tea-auction-analytics)
+or write to [hello@bekaamchor.com](mailto:hello@bekaamchor.com).
+More: [demos](https://github.com/Kaamchor-Solutions/demos) ·
+[all Kaamchor repos](https://github.com/Kaamchor-Solutions).
 
 ## License
 
